@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terrastone · Porcelanato & Remodelación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ─── PALETTE ───────────────────────────────────────────────────────────────
+   Mood: "Cantera pulida a la luz de la tarde — piedra viva, calor mineral, peso honesto"
+   Strategy: Committed — el tono tierra cálido domina, acento travertino dorado
+   Primary  oklch(0.42 0.09 55)   — barro quemado, como porcelanato sin glasear
+   Accent   oklch(0.78 0.11 80)   — travertino dorado, mineral cálido
+   Bg       oklch(1.000 0.000 0)  — blanco puro, el material habla
+   Surface  oklch(0.97 0.008 60)  — hueso apenas, no crema
+   Ink      oklch(0.18 0.025 50)  — tierra casi negra
+   Muted    oklch(0.50 0.020 55)  — gris terroso
+──────────────────────────────────────────────────────────────────────────── */
+:root {
+  --primary:    oklch(0.42 0.09 55);
+  --primary-hv: oklch(0.36 0.10 55);
+  --accent:     oklch(0.78 0.11 80);
+  --accent-dk:  oklch(0.62 0.12 75);
+  --bg:         oklch(1.000 0.000 0);
+  --surface:    oklch(0.97 0.008 60);
+  --surface2:   oklch(0.94 0.012 58);
+  --ink:        oklch(0.18 0.025 50);
+  --muted:      oklch(0.50 0.020 55);
+  --border:     oklch(0.88 0.012 58);
+
+  --font-display: 'Anybody', sans-serif;
+  --font-body:    'Figtree', sans-serif;
+
+  --r-sm: 4px;
+  --r-md: 10px;
+  --r-lg: 18px;
+
+  --z-nav:    100;
+  --z-modal:  200;
+  --z-toast:  300;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─────────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1.5rem, 5vw, 4rem);
+  background: oklch(1 0 0 / 0.88);
+  backdrop-filter: blur(18px) saturate(1.3);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: 1.35rem;
+  letter-spacing: -0.025em;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-logo-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent-dk);
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+.nav-cta {
+  background: var(--primary);
+  color: oklch(1 0 0) !important;
+  padding: 0.55rem 1.3rem;
+  border-radius: var(--r-sm);
+  transition: background 0.2s, transform 0.15s !important;
+}
+.nav-cta:hover {
+  background: var(--primary-hv) !important;
+  transform: translateY(-1px);
+}
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--ink);
+  border-radius: 2px;
+  transition: transform 0.3s;
+}
+
+/* ─── HERO ────────────────────────────────────────────────────────────────── */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  padding-top: 72px;
+  overflow: hidden;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 5vw, 5rem);
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-dk);
+  margin-bottom: 1.5rem;
+}
+
+.hero-kicker::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1.5px;
+  background: var(--accent-dk);
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+  line-height: 1.00;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 1.5rem;
+}
+
+.hero-h1 em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--muted);
+  max-width: 48ch;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--primary);
+  color: oklch(1 0 0);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.85rem 1.9rem;
+  border-radius: var(--r-sm);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 2px 12px oklch(0.42 0.09 55 / 0.28);
+}
+.btn-primary:hover {
+  background: var(--primary-hv);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px oklch(0.42 0.09 55 / 0.35);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.75rem 0;
+  transition: gap 0.2s;
+}
+.btn-ghost:hover { gap: 0.7rem; }
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+  transition: transform 8s ease-out;
+}
+
+.hero-img.loaded { transform: scale(1); }
+
+.hero-badge {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 2rem;
+  background: oklch(1 0 0 / 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  padding: 1rem 1.3rem;
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 8px 32px oklch(0 0 0 / 0.10);
+  animation: badge-float 3s ease-in-out infinite;
+}
+
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+.hero-badge-icon {
+  width: 38px; height: 38px;
+  background: var(--accent);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.hero-badge-text strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hero-badge-text span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ─── BRAND STRIP ─────────────────────────────────────────────────────────── */
+.brand-strip {
+  padding: 2rem clamp(1.5rem, 5vw, 4rem);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 5rem);
+  overflow: hidden;
+}
+
+.brand-strip-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-logos {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 100%;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  opacity: 0.65;
+  text-transform: uppercase;
+  transition: opacity 0.2s;
+}
+.brand-logo:hover { opacity: 1; }
+
+/* ─── SERVICES ────────────────────────────────────────────────────────────── */
+.section {
+  padding: clamp(4rem, 10vw, 9rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.section-header {
+  max-width: 60ch;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-dk);
+  margin-bottom: 1rem;
+}
+
+.section-kicker::before {
+  content: '';
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--accent-dk);
+}
+
+.section-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 1rem;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 52ch;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+/* Services grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5px;
+  background: var(--border);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.service-card {
+  background: var(--bg);
+  padding: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background 0.25s;
+  cursor: default;
+}
+
+.service-card:hover {
+  background: var(--surface);
+}
+
+.service-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--r-sm);
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.service-card:hover .service-icon {
+  background: var(--accent);
+  transform: scale(1.05);
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.service-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.service-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+  transition: gap 0.2s;
+}
+.service-link:hover { gap: 0.5rem; }
+
+/* ─── GALLERY ─────────────────────────────────────────────────────────────── */
+.gallery-section {
+  background: var(--ink);
+  padding: clamp(4rem, 10vw, 9rem) 0;
+  overflow: hidden;
+}
+
+.gallery-header {
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.gallery-header .section-kicker { color: var(--accent); }
+.gallery-header .section-kicker::before { background: var(--accent); }
+.gallery-header .section-h2 { color: oklch(1 0 0); }
+.gallery-header .section-desc { color: oklch(0.75 0.02 60); }
+
+.gallery-scroll {
+  display: flex;
+  gap: 1.2rem;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.gallery-scroll::-webkit-scrollbar { display: none; }
+
+.gallery-item {
+  flex: 0 0 clamp(260px, 32vw, 420px);
+  aspect-ratio: 3/4;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  position: relative;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img { transform: scale(1.06); }
+
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, oklch(0.12 0.02 50 / 0.85) 0%, transparent 55%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+.gallery-item-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 110%;
+  font-size: 1rem;
+  color: oklch(1 0 0);
+  letter-spacing: -0.01em;
+}
+
+/* ─── PROCESS ─────────────────────────────────────────────────────────────── */
+.process-section {
+  background: var(--surface);
+  padding: clamp(4rem, 10vw, 9rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  position: relative;
+}
+
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: calc(12.5% + 24px);
+  right: calc(12.5% + 24px);
+  height: 1px;
+  background: var(--border);
+}
+
+.process-step {
+  padding: 0 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.process-num {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--primary);
+  position: relative;
+  z-index: 1;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.process-step:hover .process-num {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: oklch(1 0 0);
+}
+
+.process-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.process-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ─── TESTIMONIALS ────────────────────────────────────────────────────────── */
+.testimonials-section {
+  padding: clamp(4rem, 10vw, 9rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.testimonial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.testimonial-card:hover {
+  border-color: var(--accent-dk);
+  box-shadow: 0 4px 20px oklch(0.62 0.12 75 / 0.12);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 2px;
+  color: var(--accent-dk);
+  font-size: 0.9rem;
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.75;
+  flex: 1;
+}
+
+.testimonial-text::before { content: '\201C'; }
+.testimonial-text::after  { content: '\201D'; }
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testimonial-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.testimonial-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.testimonial-role {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ─── PRODUCTS / MATERIALES ───────────────────────────────────────────────── */
+.products-section {
+  background: var(--ink);
+  padding: clamp(4rem, 10vw, 9rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.products-section .section-kicker { color: var(--accent); }
+.products-section .section-kicker::before { background: var(--accent); }
+.products-section .section-h2 { color: oklch(1 0 0); }
+.products-section .section-desc { color: oklch(0.75 0.02 60); }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.2rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.product-card {
+  background: oklch(0.24 0.018 50);
+  border: 1px solid oklch(0.32 0.02 50);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  border-color: oklch(0.45 0.04 55);
+  transform: translateY(-4px);
+}
+
+.product-img-wrap {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: oklch(0.20 0.015 50);
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+.product-info {
+  padding: 1.2rem 1.4rem;
+}
+
+.product-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+
+.product-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 108%;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: oklch(1 0 0);
+  margin-bottom: 0.3rem;
+}
+
+.product-desc {
+  font-size: 0.82rem;
+  color: oklch(0.68 0.018 55);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.product-price {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 110%;
+  font-size: 1.1rem;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+}
+
+.product-price span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: oklch(0.62 0.015 55);
+}
+
+/* ─── CTA ─────────────────────────────────────────────────────────────────── */
+.cta-section {
+  position: relative;
+  padding: clamp(5rem, 12vw, 10rem) clamp(1.5rem, 5vw, 4rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, oklch(0.42 0.09 55 / 0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-content {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.cta-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-wrap: balance;
+  margin-bottom: 1.2rem;
+}
+
+.cta-h2 em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.cta-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.cta-form {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 440px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.cta-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.cta-input::placeholder { color: var(--muted); }
+.cta-input:focus { border-color: var(--primary); }
+
+/* ─── FOOTER ──────────────────────────────────────────────────────────────── */
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.8fr repeat(3, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-bottom: 3rem;
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 0.75rem;
+  max-width: 28ch;
+}
+
+.footer-col h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.5rem; }
+.footer-col a {
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--ink); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-social {
+  width: 34px; height: 34px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.footer-social:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: oklch(0.42 0.09 55 / 0.06);
+}
+
+/* ─── ANIMATIONS ──────────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .hero-visual {
+    height: 55vw;
+    min-height: 280px;
+  }
+  .hero-content {
+    padding: 3rem 1.5rem 2.5rem;
+  }
+
+  .process-steps::before { display: none; }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+}
+
+@media (max-width: 600px) {
+  .hero-stats { gap: 1.5rem; }
+  .gallery-item { flex: 0 0 80vw; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .cta-form { flex-direction: column; }
+  .cta-input { width: 100%; }
+  .btn-primary { width: 100%; justify-content: center; }
+}
+
+/* ─── UTILITY ─────────────────────────────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+svg.icon {
+  width: 1em; height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" role="navigation" aria-label="Navegación principal">
+  <a href="#" class="nav-logo" aria-label="Terrastone inicio">
+    <span class="nav-logo-dot" aria-hidden="true"></span>
+    Terrastone
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Proyectos</a></li>
+    <li><a href="#materiales">Materiales</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto" class="nav-cta">Cotizar ahora</a></li>
+  </ul>
+  <button class="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Encabezado principal">
+  <div class="hero-content">
+    <p class="hero-kicker reveal">Expertos en revestimientos premium</p>
+    <h1 class="hero-h1 reveal reveal-delay-1">
+      Tu hogar merece<br><em>otro nivel.</em>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Porcelanato, cerámica y remodelación integral de baños. Transformamos cada espacio con materiales de primera y acabados que duran décadas.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#contacto" class="btn-primary">
+        Solicitar cotización gratuita
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#galeria" class="btn-ghost">
+        Ver proyectos
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div>
+        <div class="hero-stat-num">+800</div>
+        <div class="hero-stat-label">Proyectos<br>completados</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">12 años</div>
+        <div class="hero-stat-label">De experiencia<br>en el rubro</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-label">Clientes<br>satisfechos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <img
+      class="hero-img"
+      src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1600&q=85"
+      alt="Baño de diseño con porcelanato de gran formato"
+      loading="eager"
+      onload="this.classList.add('loaded')"
+    />
+    <div class="hero-badge" role="note">
+      <div class="hero-badge-icon" aria-hidden="true">🏆</div>
+      <div class="hero-badge-text">
+        <strong>Garantía total</strong>
+        <span>5 años de respaldo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STRIP -->
+<div class="brand-strip" role="complementary" aria-label="Marcas que distribuimos">
+  <span class="brand-strip-label">Distribuidores oficiales</span>
+  <div class="brand-logos" aria-label="Lista de marcas">
+    <span class="brand-logo">Porcelanosa</span>
+    <span class="brand-logo">Cerámica San Lorenzo</span>
+    <span class="brand-logo">Gres Aragon</span>
+    <span class="brand-logo">Atlas Concorde</span>
+    <span class="brand-logo">Roca</span>
+    <span class="brand-logo">Vitromex</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="servicios" aria-labelledby="services-heading">
+  <div class="section-header">
+    <p class="section-kicker reveal">Lo que hacemos</p>
+    <h2 class="section-h2 reveal reveal-delay-1" id="services-heading">
+      Cada proyecto,<br>hecho a medida.
+    </h2>
+    <p class="section-desc reveal reveal-delay-2">
+      Desde la selección de materiales hasta el acabado final, manejamos todo para que tú solo disfrutes el resultado.
+    </p>
+  </div>
+
+  <div class="services-grid" role="list">
+    <article class="service-card reveal" role="listitem">
+      <div class="service-icon" aria-hidden="true">🪨</div>
+      <h3 class="service-title">Venta de Porcelanato</h3>
+      <p class="service-desc">Amplio catálogo de porcelanato importado y nacional. Gran formato, rectificado, esmaltado o pulido. Para pisos, paredes y fachadas.</p>
+      <a href="#materiales" class="service-link">
+        Ver catálogo
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="service-card reveal reveal-delay-1" role="listitem">
+      <div class="service-icon" aria-hidden="true">🏺</div>
+      <h3 class="service-title">Cerámica para Paredes</h3>
+      <p class="service-desc">Colecciones exclusivas para cocinas, baños y espacios interiores. Texturas, relieves y colores que marcan tendencia.</p>
+      <a href="#materiales" class="service-link">
+        Ver colecciones
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="service-card reveal reveal-delay-2" role="listitem">
+      <div class="service-icon" aria-hidden="true">🛁</div>
+      <h3 class="service-title">Remodelación de Baños</h3>
+      <p class="service-desc">Diseño, demolición, instalación y terminaciones. Transformamos tu baño por completo con gestión integral del proyecto.</p>
+      <a href="#contacto" class="service-link">
+        Cotizar proyecto
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="service-card reveal reveal-delay-3" role="listitem">
+      <div class="service-icon" aria-hidden="true">📐</div>
+      <h3 class="service-title">Instalación Profesional</h3>
+      <p class="service-desc">Equipo técnico certificado para instalación de revestimientos en pisos y paredes. Trabajo prolijo, garantizado y en los plazos pactados.</p>
+      <a href="#proceso" class="service-link">
+        Cómo trabajamos
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="service-card reveal" role="listitem">
+      <div class="service-icon" aria-hidden="true">🎨</div>
+      <h3 class="service-title">Asesoría de Diseño</h3>
+      <p class="service-desc">Te acompañamos en la selección de materiales y combinaciones. Visualización previa del resultado antes de comprar.</p>
+      <a href="#contacto" class="service-link">
+        Agendar asesoría
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+
+    <article class="service-card reveal reveal-delay-1" role="listitem">
+      <div class="service-icon" aria-hidden="true">🚚</div>
+      <h3 class="service-title">Entrega a Domicilio</h3>
+      <p class="service-desc">Logística propia para entrega de materiales en toda la región. Rápido, seguro y coordinado con el cronograma de tu obra.</p>
+      <a href="#contacto" class="service-link">
+        Consultar cobertura
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="galeria" aria-labelledby="gallery-heading">
+  <div class="gallery-header">
+    <div>
+      <p class="section-kicker reveal">Proyectos recientes</p>
+      <h2 class="section-h2 reveal reveal-delay-1" id="gallery-heading">Trabajos que<br>hablan solos.</h2>
+      <p class="section-desc reveal reveal-delay-2">Cada proyecto es único. Desliza para ver transformaciones reales de clientes reales.</p>
+    </div>
+    <a href="#contacto" class="btn-primary reveal" style="flex-shrink:0;">Quiero el mío</a>
+  </div>
+
+  <div class="gallery-scroll" role="list" aria-label="Galería de proyectos">
+    <div class="gallery-item reveal" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=80"
+        alt="Baño moderno con porcelanato blanco de gran formato y ducha de vidrio"
+        loading="lazy"
+      />
+      <div class="gallery-item-overlay">
+        <span class="gallery-item-label">Baño principal · Mármol blanco</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-1" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+        alt="Living con piso de porcelanato gris antracita de gran formato"
+        loading="lazy"
+      />
+      <div class="gallery-item-overlay">
+        <span class="gallery-item-label">Living · Porcelanato antracita</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-2" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80"
+        alt="Baño remodelado con cerámica de madera y vanitory flotante"
+        loading="lazy"
+      />
+      <div class="gallery-item-overlay">
+        <span class="gallery-item-label">Baño suite · Cerámica madera</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-3" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80"
+        alt="Cocina con revestimiento de cerámica hexagonal en pared y mesada de granito"
+        loading="lazy"
+      />
+      <div class="gallery-item-overlay">
+        <span class="gallery-item-label">Cocina · Hexagonal artesanal</span>
+      </div>
+    </div>
+
+    <div class="gallery-item reveal reveal-delay-4" role="listitem">
+      <img
+        src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80"
+        alt="Piscina con revestimiento de mosaico azul y zona lounge"
+        loading="lazy"
+      />
+      <div class="gallery-item-overlay">
+        <span class="gallery-item-label">Exterior · Mosaico pool blue</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="proceso" aria-labelledby="process-heading">
+  <div class="section-header">
+    <p class="section-kicker reveal">Cómo trabajamos</p>
+    <h2 class="section-h2 reveal reveal-delay-1" id="process-heading">Sin sorpresas,<br>de principio a fin.</h2>
+    <p class="section-desc reveal reveal-delay-2">Un proceso claro y transparente para que tu experiencia sea tan buena como el resultado final.</p>
+  </div>
+
+  <div class="process-steps" role="list">
+    <div class="process-step reveal" role="listitem">
+      <div class="process-num" aria-hidden="true">01</div>
+      <h3 class="process-title">Visita y medición</h3>
+      <p class="process-desc">Coordinamos una visita sin costo para medir el espacio y entender tus necesidades y estilo.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1" role="listitem">
+      <div class="process-num" aria-hidden="true">02</div>
+      <h3 class="process-title">Propuesta y diseño</h3>
+      <p class="process-desc">Presentamos opciones de materiales con visualización previa y cotización detallada sin letra chica.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2" role="listitem">
+      <div class="process-num" aria-hidden="true">03</div>
+      <h3 class="process-title">Instalación</h3>
+      <p class="process-desc">Nuestro equipo trabaja ordenado y limpio. Cumplimos los plazos o te avisamos con anticipación.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-3" role="listitem">
+      <div class="process-num" aria-hidden="true">04</div>
+      <h3 class="process-title">Entrega y garantía</h3>
+      <p class="process-desc">Inspeccionamos juntos el trabajo terminado y entregamos garantía escrita por 5 años en instalación.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="nosotros" aria-labelledby="testimonials-heading">
+  <div class="section-header">
+    <p class="section-kicker reveal">Testimonios</p>
+    <h2 class="section-h2 reveal reveal-delay-1" id="testimonials-heading">Lo que dicen<br>nuestros clientes.</h2>
+  </div>
+
+  <div class="testimonials-grid" role="list">
+    <article class="testimonial-card reveal" role="listitem">
+      <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+      <p class="testimonial-text">Renovamos los dos baños del departamento y quedé sorprendida. El equipo fue súper prolijo, cumplieron los plazos y el resultado superó todo lo que imaginé.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" aria-hidden="true">MG</div>
+        <div>
+          <div class="testimonial-name">María González</div>
+          <div class="testimonial-role">Palermo, Buenos Aires</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="testimonial-card reveal reveal-delay-1" role="listitem">
+      <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+      <p class="testimonial-text">Compramos el porcelanato para toda la planta baja. El asesoramiento fue excelente, me mostraron opciones que no había considerado y el resultado es espectacular.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" aria-hidden="true">CR</div>
+        <div>
+          <div class="testimonial-name">Carlos Rodríguez</div>
+          <div class="testimonial-role">Belgrano, Buenos Aires</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="testimonial-card reveal reveal-delay-2" role="listitem">
+      <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+      <p class="testimonial-text">Llamé para pedir presupuesto y al otro día ya tenían un técnico en casa midiendo. La rapidez y seriedad que mostraron desde el principio me convenció al instante.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" aria-hidden="true">LP</div>
+        <div>
+          <div class="testimonial-name">Laura Pereyra</div>
+          <div class="testimonial-role">Núñez, Buenos Aires</div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- PRODUCTS / MATERIALES -->
+<section class="products-section" id="materiales" aria-labelledby="products-heading">
+  <div class="section-header">
+    <p class="section-kicker reveal">Nuestros materiales</p>
+    <h2 class="section-h2 reveal reveal-delay-1" id="products-heading">Catálogo de<br>revestimientos premium.</h2>
+    <p class="section-desc reveal reveal-delay-2">Stock permanente de las colecciones más buscadas. Sin tiempos de espera, con asesoramiento real.</p>
+  </div>
+
+  <div class="products-grid" role="list">
+    <article class="product-card reveal" role="listitem">
+      <div class="product-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1615971677499-5467cbab01c0?auto=format&fit=crop&w=600&q=80"
+          alt="Porcelanato mármol carrara blanco 80x80cm"
+          loading="lazy"
+        />
+      </div>
+      <div class="product-info">
+        <span class="product-tag">Porcelanato · Gran formato</span>
+        <h3 class="product-name">Mármol Carrara White</h3>
+        <p class="product-desc">80×80 cm · Rectificado · Interior/Exterior. Aspecto de mármol italiano con dureza total.</p>
+        <div class="product-price">$18.500 <span>/ m²</span></div>
+      </div>
+    </article>
+
+    <article class="product-card reveal reveal-delay-1" role="listitem">
+      <div class="product-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1578898886225-3b4e9b5cef4c?auto=format&fit=crop&w=600&q=80"
+          alt="Porcelanato cemento gris cemento 60x60"
+          loading="lazy"
+        />
+      </div>
+      <div class="product-info">
+        <span class="product-tag">Porcelanato · Cemento</span>
+        <h3 class="product-name">Concreto Grey Matte</h3>
+        <p class="product-desc">60×60 cm · Mate esmaltado · Antideslizante. El look urbano más buscado del momento.</p>
+        <div class="product-price">$14.200 <span>/ m²</span></div>
+      </div>
+    </article>
+
+    <article class="product-card reveal reveal-delay-2" role="listitem">
+      <div class="product-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80"
+          alt="Cerámica madera oscura 20x90 cm"
+          loading="lazy"
+        />
+      </div>
+      <div class="product-info">
+        <span class="product-tag">Cerámica · Madera</span>
+        <h3 class="product-name">Roble Oscuro Natural</h3>
+        <p class="product-desc">20×90 cm · Efecto madera · Resistente humedad. Calidez natural con la durabilidad del gres.</p>
+        <div class="product-price">$12.800 <span>/ m²</span></div>
+      </div>
+    </article>
+
+    <article class="product-card reveal reveal-delay-3" role="listitem">
+      <div class="product-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80"
+          alt="Mosaico hexagonal blanco para baño"
+          loading="lazy"
+        />
+      </div>
+      <div class="product-info">
+        <span class="product-tag">Mosaico · Artesanal</span>
+        <h3 class="product-name">Hexagonal Blanc</h3>
+        <p class="product-desc">Mosaico hexagonal blanco · Malla 30×30 cm. Clásico atemporal para paredes y suelos.</p>
+        <div class="product-price">$9.600 <span>/ m²</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta-section" id="contacto" aria-labelledby="cta-heading">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="cta-content">
+    <p class="section-kicker reveal" style="justify-content:center;">Hablemos</p>
+    <h2 class="cta-h2 reveal reveal-delay-1" id="cta-heading">¿Listo para transformar<br>tu <em>espacio</em>?</h2>
+    <p class="cta-sub reveal reveal-delay-2">
+      Dejanos tu número o correo y te contactamos en menos de 2 horas hábiles con una cotización sin compromiso.
+    </p>
+    <div class="cta-form reveal reveal-delay-3" role="form" aria-label="Formulario de contacto">
+      <input
+        class="cta-input"
+        type="tel"
+        placeholder="Tu WhatsApp o email"
+        aria-label="Número de WhatsApp o correo electrónico"
+        autocomplete="tel"
+      />
+      <button class="btn-primary" type="button" onclick="handleSubmit(this)">
+        Quiero mi cotización
+      </button>
+    </div>
+    <p style="font-size:0.78rem; color:var(--muted); margin-top:1rem;" class="reveal reveal-delay-4">
+      Sin spam · Respuesta garantizada en 2 horas hábiles
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="font-size:1.1rem;" aria-label="Terrastone inicio">
+        <span class="nav-logo-dot" aria-hidden="true"></span>
+        Terrastone
+      </a>
+      <p>Venta, asesoramiento e instalación de porcelanato, cerámica y remodelación de baños. 12 años transformando hogares.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Porcelanato</a></li>
+        <li><a href="#servicios">Cerámica</a></li>
+        <li><a href="#servicios">Remodelación</a></li>
+        <li><a href="#servicios">Instalación</a></li>
+        <li><a href="#servicios">Asesoría diseño</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#galeria">Proyectos</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:+5491199999999">+54 9 11 9999-9999</a></li>
+        <li><a href="mailto:hola@terrastone.com.ar">hola@terrastone.com.ar</a></li>
+        <li><a href="#">Av. Corrientes 1234, CABA</a></li>
+        <li style="margin-top:0.5rem; font-size:0.8rem; color:var(--muted);">Lun–Vie 9–18 h · Sáb 9–14 h</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Terrastone · Todos los derechos reservados</p>
+    <div class="footer-socials" aria-label="Redes sociales">
+      <a href="#" class="footer-social" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" class="footer-social" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </a>
+      <a href="#" class="footer-social" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── INTERSECTION OBSERVER for reveal animations ──────────────────────────
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (!prefersReducedMotion) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
+
+// ─── STICKY NAV background ───────────────────────────────────────────────
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 10
+    ? 'oklch(1 0 0 / 0.95)'
+    : 'oklch(1 0 0 / 0.88)';
+}, { passive: true });
+
+// ─── MOBILE HAMBURGER ────────────────────────────────────────────────────
+const hamburger = document.querySelector('.nav-hamburger');
+const navLinks  = document.querySelector('.nav-links');
+let menuOpen = false;
+
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  hamburger.setAttribute('aria-expanded', menuOpen);
+  if (menuOpen) {
+    navLinks.style.cssText = `
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 65px; left: 0; right: 0;
+      background: oklch(1 0 0 / 0.97);
+      backdrop-filter: blur(18px);
+      padding: 1.5rem 2rem;
+      gap: 1.2rem;
+      border-bottom: 1px solid oklch(0.88 0.012 58);
+      z-index: 99;
+    `;
+  } else {
+    navLinks.removeAttribute('style');
+  }
+});
+
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    if (menuOpen) hamburger.click();
+  });
+});
+
+// ─── CTA FORM ────────────────────────────────────────────────────────────
+function handleSubmit(btn) {
+  const input = btn.previousElementSibling;
+  const val = input.value.trim();
+  if (!val) {
+    input.style.borderColor = 'oklch(0.55 0.18 25)';
+    input.focus();
+    return;
+  }
+  btn.textContent = '✓ ¡Recibido! Te escribimos pronto';
+  btn.style.background = 'oklch(0.55 0.14 145)';
+  btn.disabled = true;
+  input.disabled = true;
+}
+</script>
+</body>
+</html>
